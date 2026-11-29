@@ -132,12 +132,7 @@
 <body>
 
   <div id="app">
-    <iframe
-      id="app-frame"
-      src="https://script.google.com/macros/s/AKfycbzG3GFPfMmjJ9ZpKD7wiH0NBFffNS-go9wHbm-K0IDvtRQxRX0zhJEOTA0inkwEcRuaUA/exec"
-      title="เลือกตั้งสภานักเรียนโรงเรียนสุรวิทยาคาร ปีการศึกษา 2570"
-      allow="fullscreen"
-      allowfullscreen></iframe>
+    <!-- iframe ถูกสร้างด้วย JavaScript ด้านล่าง เพื่อส่งต่อ ?page=admin|booth|board ไปยังแอป -->
   </div>
 
   <div id="loader" role="status" aria-live="polite">
@@ -151,8 +146,9 @@
 
   <script>
     (function () {
+      var APP_URL = 'https://script.google.com/macros/s/AKfycbzG3GFPfMmjJ9ZpKD7wiH0NBFffNS-go9wHbm-K0IDvtRQxRX0zhJEOTA0inkwEcRuaUA/exec';
+
       var loader = document.getElementById('loader');
-      var frame  = document.getElementById('app-frame');
       var hidden = false;
 
       function hideLoader() {
@@ -162,7 +158,16 @@
         loader.setAttribute('aria-hidden', 'true');
       }
 
+      // สร้าง iframe และส่งต่อพารามิเตอร์ เช่น ?page=booth จากโดเมนของคุณไปยังแอป
+      var frame = document.createElement('iframe');
+      frame.id = 'app-frame';
+      frame.title = document.title;
+      frame.setAttribute('allow', 'fullscreen');
+      frame.setAttribute('allowfullscreen', '');
       frame.addEventListener('load', hideLoader);
+      frame.src = APP_URL + location.search;
+      document.getElementById('app').appendChild(frame);
+
       setTimeout(hideLoader, 20000); // กันค้าง: ซ่อนอัตโนมัติหลัง 20 วินาที
     })();
   </script>
